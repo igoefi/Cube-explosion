@@ -2,15 +2,27 @@ using UnityEngine;
 
 public class Explosion : MonoBehaviour
 {
-    [SerializeField] private CubeChecker _checker;
-    [SerializeField] private float ExplosiveForce = 200;
-    [SerializeField] private float ExplosiveRadius = 5;
+    [SerializeField] private Spawner _spawner;
+    [SerializeField] private float _explosiveForce = 200;
+    [SerializeField] private float _explosiveRadius = 5;
 
-    private void Start()
+    private void Start() =>
+        _spawner.OnlyDestroyCubeEvent.AddListener(CreateExplosion);
+
+    private void CreateExplosion(ExplosibleCube cube)
     {
-        _checker.ClickOnCubeEvent.AddListener(CreateExplosion);
-    }
+        var position = cube.transform.position;
+        var casts = Physics.SphereCastAll(position, _explosiveRadius, Vector3.one);
+        var forseCoef = 1 - cube.transform.localScale.x;
 
-    private void CreateExplosion(ExplosibleCube cube) =>
-        cube.GetComponent<Rigidbody>().AddExplosionForce(ExplosiveForce, transform.position, ExplosiveRadius);
+        foreach (var cast in casts)
+        {
+            var distance = Vector3.Distance(cast.transform.position, position);
+            var force = (1 - distance / _explosiveRadius) * _explosiveForce * forseCoef;
+            var direction = (cast.transform.position - position).normalized * force;
+
+            if (cast.rigidbody != null)
+                cast.rigidbody.AddForce(direction, ForceMode.Impulse);
+        }
+    }
 }

@@ -1,10 +1,13 @@
 using UnityEngine;
+using UnityEngine.Events;
 
 public class Spawner : MonoBehaviour
 {
     [SerializeField] private CubeChecker _checker;
     [SerializeField] private int MinSpawnCount = 2;
     [SerializeField] private int MaxSpawnCount = 6;
+
+    public UnityEvent<ExplosibleCube> OnlyDestroyCubeEvent = new();
 
     private void Start()
     {
@@ -22,6 +25,10 @@ public class Spawner : MonoBehaviour
                 var child = Instantiate(cube, cube.transform);
                 child.SetParametrs();
             }
+        }
+        else
+        {
+            OnlyDestroyCubeEvent.Invoke(cube);
         }
 
         Destroy(cube.gameObject);

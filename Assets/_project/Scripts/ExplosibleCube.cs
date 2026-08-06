@@ -8,9 +8,9 @@ public class ExplosibleCube : MonoBehaviour
     {
         if (transform.parent != null)
         {
-            transform.localScale = transform.parent.localScale / 2;
+            transform.localScale = transform.parent.localScale / 1.2f;
             transform.localPosition = Vector3.zero;
-            ExplodeChanse = transform.parent.GetComponent<ExplosibleCube>().ExplodeChanse / 2;
+            ExplodeChanse = transform.parent.GetComponent<ExplosibleCube>().ExplodeChanse / 1.2f;
             transform.parent = transform.parent.parent;
         }
 

@@ -553,9 +553,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e980098ea590ab945b623bc4633a4fa3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Explosion
-  _checker: {fileID: 330585551}
-  ExplosiveForce: 200
-  ExplosiveRadius: 5
+  _spawner: {fileID: 330585550}
+  _explosiveForce: 10
+  _explosiveRadius: 5
 --- !u!114 &330585550
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -570,7 +570,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Spawner
   _checker: {fileID: 330585551}
   MinSpawnCount: 2
-  MaxSpawnCount: 100
+  MaxSpawnCount: 6
+  OnlyDestroyCubeEvent:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!114 &330585551
 MonoBehaviour:
   m_ObjectHideFlags: 0
