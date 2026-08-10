@@ -3,8 +3,9 @@ using UnityEngine.InputSystem;
 
 public class PlayerCameraClicker : MonoBehaviour
 {
-    public delegate void ClickOnObject(GameObject gameObject);
+    public delegate void ClickOnObject(RaycastHit hit);
     public event ClickOnObject ClickEvent;
+
     private InputSystem_Actions _inputs;
 
     private void Awake()
@@ -17,6 +18,10 @@ public class PlayerCameraClicker : MonoBehaviour
     {
         _inputs.UI.Click.performed += Click;
     }
+    private void OnDisable()
+    {
+        _inputs.UI.Click.performed -= Click;
+    }
 
     private void Click(InputAction.CallbackContext _)
     {
@@ -26,11 +31,6 @@ public class PlayerCameraClicker : MonoBehaviour
         Ray ray = Camera.main.ScreenPointToRay(_inputs.UI.Point.ReadValue<Vector2>());
 
         if (Physics.Raycast(ray, out RaycastHit hit))
-            ClickEvent.Invoke(hit.collider.gameObject);
-    }
-
-    private void OnDisable()
-    {
-        _inputs.UI.Click.performed -= Click;
+            ClickEvent.Invoke(hit);
     }
 }
