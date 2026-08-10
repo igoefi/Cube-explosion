@@ -7,13 +7,13 @@ public class Explosion : MonoBehaviour
     [SerializeField] private float _explosiveRadius = 5;
 
     private void Start() =>
-        _spawner.OnlyDestroyCubeEvent.AddListener(CreateExplosion);
+        _spawner.OnlyDestroyCubeEvent += CreateExplosion;
 
     private void CreateExplosion(ExplosibleCube cube)
     {
-        var position = cube.transform.position;
-        var casts = Physics.SphereCastAll(position, _explosiveRadius, Vector3.one);
-        var forseCoef = 1 - cube.transform.localScale.x;
+        Vector3 position = cube.transform.position;
+        RaycastHit[] casts = Physics.SphereCastAll(position, _explosiveRadius, Vector3.one, _explosiveRadius);
+        float forseCoef = 1 - cube.transform.localScale.x;
 
         foreach (var cast in casts)
         {

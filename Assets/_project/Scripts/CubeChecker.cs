@@ -1,14 +1,15 @@
 using UnityEngine;
-using UnityEngine.Events;
 
 public class CubeChecker : MonoBehaviour
 {
-    public UnityEvent<ExplosibleCube> ClickOnCubeEvent = new();
+    public delegate void ClickOnCube(ExplosibleCube cube);
+    public event ClickOnCube ClickOnCubeEvent;
+
     [SerializeField] private PlayerCameraClicker _clicker;
 
     private void Start()
     {
-        _clicker.ClickEvent.AddListener(CheckCubeOnClick);
+        _clicker.ClickEvent += CheckCubeOnClick;
     }
 
     private void CheckCubeOnClick(GameObject obj)

@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.Events;
 
 public class Spawner : MonoBehaviour
 {
@@ -7,23 +6,29 @@ public class Spawner : MonoBehaviour
     [SerializeField] private int MinSpawnCount = 2;
     [SerializeField] private int MaxSpawnCount = 6;
 
-    public UnityEvent<ExplosibleCube> OnlyDestroyCubeEvent = new();
+    public delegate void OnlyDestroyCube(ExplosibleCube cube);
+    public event OnlyDestroyCube OnlyDestroyCubeEvent;
 
-    private void Start()
+    private void OnEnable()
     {
-        _checker.ClickOnCubeEvent.AddListener(Spawn);
+        _checker.ClickOnCubeEvent += Spawn;
+    }
+
+    private void OnDisable()
+    {
+        _checker.ClickOnCubeEvent -= Spawn;
     }
 
     public void Spawn(ExplosibleCube cube)
     {
         if (Random.value <= cube.ExplodeChanse)
         {
-            var count = Random.Range(MinSpawnCount, MaxSpawnCount);
+            int count = Random.Range(MinSpawnCount, MaxSpawnCount);
 
             for (int i = 0; i < count; i++)
             {
-                var child = Instantiate(cube, cube.transform);
-                child.SetParametrs();
+                ExplosibleCube child = Instantiate(cube, cube.transform);
+                child.SetParametrsFromParent();
             }
         }
         else

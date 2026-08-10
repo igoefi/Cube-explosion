@@ -1,10 +1,10 @@
 using UnityEngine;
-using UnityEngine.Events;
 using UnityEngine.InputSystem;
 
 public class PlayerCameraClicker : MonoBehaviour
 {
-    public UnityEvent<GameObject> ClickEvent = new();
+    public delegate void ClickOnObject(GameObject gameObject);
+    public event ClickOnObject ClickEvent;
     private InputSystem_Actions _inputs;
 
     private void Awake()

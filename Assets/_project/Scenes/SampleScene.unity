@@ -385,6 +385,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0e2dcdd661250a54da88fd8bd526f0b0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ExplosibleCube
+  _scaleCoef: 1.2
+  _explodeChanceCoef: 1.2
 --- !u!1 &330585543
 GameObject:
   m_ObjectHideFlags: 0
@@ -538,9 +540,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 763c9811e54618f46b9a7be57918e4b2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerCameraClicker
-  ClickEvent:
-    m_PersistentCalls:
-      m_Calls: []
 --- !u!114 &330585549
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -571,9 +570,6 @@ MonoBehaviour:
   _checker: {fileID: 330585551}
   MinSpawnCount: 2
   MaxSpawnCount: 6
-  OnlyDestroyCubeEvent:
-    m_PersistentCalls:
-      m_Calls: []
 --- !u!114 &330585551
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -586,9 +582,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0035946cfdefdaf4ea90526936a6e7d6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CubeChecker
-  ClickOnCubeEvent:
-    m_PersistentCalls:
-      m_Calls: []
   _clicker: {fileID: 330585548}
 --- !u!1 &410087039
 GameObject:
